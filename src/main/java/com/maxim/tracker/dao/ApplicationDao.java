@@ -11,6 +11,6 @@ public interface ApplicationDao {
 
     public void deleteApplication(int id);
 
-    public Application createApplication(int id);
+    public Application saveApplication(Application app);
 
 }

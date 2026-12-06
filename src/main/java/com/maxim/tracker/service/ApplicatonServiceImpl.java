@@ -1,8 +1,11 @@
 package com.maxim.tracker.service;
 
 import com.maxim.tracker.dao.ApplicationDao;
+import com.maxim.tracker.dao.StatusDao;
+import com.maxim.tracker.dto.ApplicationCreateDto;
 import com.maxim.tracker.dto.ApplicationResponse;
 import com.maxim.tracker.entity.Application;
+import com.maxim.tracker.entity.Status;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -14,6 +17,9 @@ import java.util.List;
 public class ApplicatonServiceImpl implements ApplicationService {
     @Autowired
     private ApplicationDao appDao;
+
+    @Autowired
+    private StatusDao statusDao;
 
     @Override
     @Transactional
@@ -49,7 +55,22 @@ public class ApplicatonServiceImpl implements ApplicationService {
     }
 
     @Override
-    public ApplicationResponse createApplication(int id) {
-        return null;
+    @Transactional
+    public ApplicationResponse createApplication(ApplicationCreateDto dto) {
+        Application app = new Application();
+        app.setCompany(dto.company());
+        app.setPosition(dto.position());
+        app.setPayment(dto.payment());
+        Status status = statusDao.getStatusById(dto.statusId());
+        app.setStatus(status);
+
+        Application res = appDao.saveApplication(app);
+        return new ApplicationResponse(
+                res.getId(),
+                res.getCompany(),
+                res.getPosition(),
+                res.getPayment(),
+                res.getStatus().getName(),
+                res.getCreatedAt());
     }
 }

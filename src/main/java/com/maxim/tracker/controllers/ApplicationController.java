@@ -2,6 +2,7 @@ package com.maxim.tracker.controllers;
 
 import com.maxim.tracker.Exceptions.AppIncorrectData;
 import com.maxim.tracker.Exceptions.ApplicationException;
+import com.maxim.tracker.dto.ApplicationCreateDto;
 import com.maxim.tracker.dto.ApplicationResponse;
 import com.maxim.tracker.entity.Application;
 import com.maxim.tracker.service.ApplicationService;
@@ -31,6 +32,11 @@ public class ApplicationController {
         } else {
             return applicationResponse;
         }
+    }
+
+    @PostMapping("/apps")
+    public ApplicationResponse getApplication(@RequestBody ApplicationCreateDto app) {
+        return appService.createApplication(app);
     }
 
     @ExceptionHandler

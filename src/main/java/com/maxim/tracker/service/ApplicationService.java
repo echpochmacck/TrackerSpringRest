@@ -1,5 +1,6 @@
 package com.maxim.tracker.service;
 
+import com.maxim.tracker.dto.ApplicationCreateDto;
 import com.maxim.tracker.dto.ApplicationResponse;
 import com.maxim.tracker.entity.Application;
 import org.springframework.stereotype.Repository;
@@ -11,7 +12,7 @@ public interface ApplicationService {
     public List<ApplicationResponse> getAllApplications();
     public ApplicationResponse getApplicationById(int id);
     public void deleteApplication(int id);
-    public ApplicationResponse createApplication(int id);
+    public ApplicationResponse createApplication(ApplicationCreateDto app);
 
 
 }

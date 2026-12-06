@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public class ApplicationDaoImpl implements ApplicationDao{
+public class ApplicationDaoImpl implements ApplicationDao {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -32,7 +32,9 @@ public class ApplicationDaoImpl implements ApplicationDao{
     }
 
     @Override
-    public Application createApplication(int id) {
-        return null;
+    public Application saveApplication(Application app) {
+        Session session = sessionFactory.getCurrentSession();
+        session.persist(app);
+        return app;
     }
 }

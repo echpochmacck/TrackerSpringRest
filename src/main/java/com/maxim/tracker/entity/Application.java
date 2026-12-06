@@ -1,7 +1,10 @@
 package com.maxim.tracker.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.generator.EventType;
 
+import javax.annotation.processing.Generated;
 import java.time.LocalDate;
 
 @Entity
@@ -25,7 +28,8 @@ public class Application {
     @ManyToOne
     private Status status;
 
-    @Column(name = "created_at")
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
     private LocalDate createdAt;
 
     public Application() {
