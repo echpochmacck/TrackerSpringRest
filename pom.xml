@@ -59,4 +59,7 @@
   <build>
     <finalName>TrackerRest</finalName>
   </build>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+  </properties>
 </project>

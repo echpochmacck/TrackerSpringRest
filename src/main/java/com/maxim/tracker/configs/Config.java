@@ -2,6 +2,7 @@ package com.maxim.tracker.configs;
 
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.orm.jpa.hibernate.HibernateTransactionManager;
 import org.springframework.orm.jpa.hibernate.LocalSessionFactoryBean;
@@ -16,6 +17,7 @@ import java.util.Properties;
 //mvc:annotation-driven
 @EnableWebMvc
 @EnableTransactionManagement
+@ComponentScan(basePackages = "com.maxim.tracker")
 public class Config {
 
     @Bean
@@ -28,7 +30,7 @@ public class Config {
         } catch (PropertyVetoException e) {
             throw new RuntimeException(e);
         }
-        data.setJdbcUrl("jdbc:postgresql://localhost:5432/tracker");
+        data.setJdbcUrl("jdbc:postgresql://localhost:5432/restTracker");
         return data;
     }
 
