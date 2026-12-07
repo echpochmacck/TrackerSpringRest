@@ -4,17 +4,17 @@ import com.maxim.tracker.dao.ApplicationDao;
 import com.maxim.tracker.dao.StatusDao;
 import com.maxim.tracker.dto.ApplicationCreateDto;
 import com.maxim.tracker.dto.ApplicationResponse;
+import com.maxim.tracker.dto.FilterDto;
 import com.maxim.tracker.entity.Application;
 import com.maxim.tracker.entity.Status;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class ApplicatonServiceImpl implements ApplicationService {
+public class ApplicationServiceImpl implements ApplicationService {
     @Autowired
     private ApplicationDao appDao;
 
@@ -23,8 +23,8 @@ public class ApplicatonServiceImpl implements ApplicationService {
 
     @Override
     @Transactional
-    public List<ApplicationResponse> getAllApplications() {
-        return appDao.getAllApplications().stream()
+    public List<ApplicationResponse> getAllApplications(FilterDto filter) {
+        return appDao.getAllApplications(filter).stream()
                 .map(app -> new ApplicationResponse(
                         app.getId(),
                         app.getCompany(),
@@ -50,8 +50,10 @@ public class ApplicatonServiceImpl implements ApplicationService {
     }
 
     @Override
+    @Transactional
     public void deleteApplication(int id) {
-
+        Application app = appDao.getApplicationById(id);
+        appDao.deleteApplication(app);
     }
 
     @Override
@@ -61,6 +63,27 @@ public class ApplicatonServiceImpl implements ApplicationService {
         app.setCompany(dto.company());
         app.setPosition(dto.position());
         app.setPayment(dto.payment());
+        Status status = statusDao.getStatusById(dto.statusId());
+        app.setStatus(status);
+
+        Application res = appDao.saveApplication(app);
+        return new ApplicationResponse(
+                res.getId(),
+                res.getCompany(),
+                res.getPosition(),
+                res.getPayment(),
+                res.getStatus().getName(),
+                res.getCreatedAt());
+    }
+
+    @Override
+    @Transactional
+    public ApplicationResponse updateApplication(ApplicationCreateDto dto, int id) {
+        Application app = appDao.getApplicationById(id);
+        app.setCompany(dto.company());
+        app.setPosition(dto.position());
+        app.setPayment(dto.payment());
+
         Status status = statusDao.getStatusById(dto.statusId());
         app.setStatus(status);
 

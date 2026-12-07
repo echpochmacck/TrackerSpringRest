@@ -4,6 +4,7 @@ import com.maxim.tracker.Exceptions.AppIncorrectData;
 import com.maxim.tracker.Exceptions.ApplicationException;
 import com.maxim.tracker.dto.ApplicationCreateDto;
 import com.maxim.tracker.dto.ApplicationResponse;
+import com.maxim.tracker.dto.FilterDto;
 import com.maxim.tracker.entity.Application;
 import com.maxim.tracker.service.ApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,8 +21,8 @@ public class ApplicationController {
     private ApplicationService appService;
 
     @GetMapping("/apps")
-    public List<ApplicationResponse> getAllApplications() {
-        return appService.getAllApplications();
+    public List<ApplicationResponse> getAllApplications(@ModelAttribute FilterDto filter) {
+        return appService.getAllApplications(filter);
     }
 
     @GetMapping("/apps/{id}")
@@ -37,6 +38,17 @@ public class ApplicationController {
     @PostMapping("/apps")
     public ApplicationResponse getApplication(@RequestBody ApplicationCreateDto app) {
         return appService.createApplication(app);
+    }
+
+    @PatchMapping("/apps/{id}")
+    public ApplicationResponse getApplication(@RequestBody ApplicationCreateDto app,
+                                              @PathVariable("id") int id) {
+        return appService.updateApplication(app, id);
+    }
+    @DeleteMapping("/apps/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteApplication(@PathVariable("id") int id) {
+         appService.deleteApplication(id);
     }
 
     @ExceptionHandler
